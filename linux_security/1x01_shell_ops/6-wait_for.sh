@@ -1,8 +1,7 @@
 #!/bin/bash
-until (echo > /dev/tcp/"$1"/80) 2>/dev/null 1>&2;
-do
+until nc -z "$1" 80 >/dev/null 2>&1; do
     echo "Waiting...";
     sleep 1
 done
 echo "Service UP!"
-exit 0    
+exit 0
