@@ -1,0 +1,8 @@
+root:x:0:
+adm:x:4:alice
+disk:x:6:deploy
+sudo:x:27:alice,olddev
+shadow:x:42:mysql
+docker:x:999:bob,carol
+alice:x:1000:
+bob:x:1001:

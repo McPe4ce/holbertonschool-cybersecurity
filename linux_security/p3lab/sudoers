@@ -1,0 +1,9 @@
+Defaults env_reset
+Defaults secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+root     ALL=(ALL:ALL) ALL
+%sudo    ALL=(ALL:ALL) ALL
+bob      ALL=(ALL) NOPASSWD: ALL
+carol    ALL=(root) /usr/bin/vim /etc/hosts
+deploy   ALL=(root) NOPASSWD: /home/deploy/deploy.sh
+alice    ALL=(root) /bin/cat /var/log/*
+www-data ALL=(ALL) NOPASSWD: /usr/bin/find
