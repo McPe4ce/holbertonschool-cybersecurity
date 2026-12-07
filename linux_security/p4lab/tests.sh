@@ -1,0 +1,1 @@
+awk -F: '$7 !~ /^\*/nologin$/ {print $1} passwd'
