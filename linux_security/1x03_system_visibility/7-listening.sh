@@ -1,2 +1,2 @@
 #!/bin/bash
-ss -tln4H | awk '{print $4}' | awk -F: '{print $NF}' | sort -n
+ss -lnt4 | awk '{print $4}' | awk -F: '{print $NF}' | sort -n
