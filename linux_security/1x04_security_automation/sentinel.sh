@@ -76,9 +76,8 @@ check_ports() {
         done
 
         if [[ $found == 0 ]]; then
-            local pid=$(ss -tlnp -H "sport = :$port" | grep -oP 'pid=\K[0-9]+')
 
-            if kill -9 $pid; then
+            if fuser -k "$port/tcp" > /dev/null 2>&1; then
             echo "ALERT: Killed rogue process on port $port"
             else
             echo "ALERT: $port was mysteriously not killed" >&2
@@ -87,6 +86,9 @@ check_ports() {
     done < <(ss -tlnH | awk '{print $4}' | awk -F: '{print $NF}' | sort -un)
 }
 
+log() {
+    printf 'timestamp=%s component=%s target=%s' 
+}
 
 main() {
     check_services
