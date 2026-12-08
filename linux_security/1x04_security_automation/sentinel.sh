@@ -26,7 +26,7 @@ fi
 
 
 log() {
-    printf '{"timestamp":"%s", "component":"%s", "target":"%s", "status":"%s", "details":"%s"}\n' \
+    printf "{\"timestamp\": \"%s\", \"component\": \"%s\", \"target\": \"%s\", \"status\": \"%s\", \"details\": \"%s\"}\n" \
     "$(date -u +%FT%TZ)" "$1" "$2" "$3" "$4" >> /var/log/sentinel.log
 }
 
