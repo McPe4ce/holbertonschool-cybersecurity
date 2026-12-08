@@ -55,9 +55,32 @@ check_integrity() {
     done
 }
 
+check_ports() {
+
+    while read -r port; do
+        local found=0
+
+        for p in "${ALLOWED_PORTS[@]}"; do
+            if [[ "$port" == "$p" ]]; then
+            found=1
+                break
+            fi
+        done
+
+        if [[ $found == 0 ]]; then
+            local pid=$(ss -tlpnH "sport = :$port" | grep -oP 'pid=\K[0-9]+')
+            if kill -9 $pid; then
+            echo "ALERT: Killed rogue process on port $port"
+            fi
+        fi
+    done < <(ss -tlnH | awk '{print $4}' | awk -F: '{print $NF}' | sort -un)
+}
+
+
 main() {
     check_services
     check_integrity
+    check_ports
 }
 
 main "$@"
