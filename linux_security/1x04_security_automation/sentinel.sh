@@ -87,7 +87,7 @@ check_ports() {
 }
 
 log() {
-    printf 'timestamp=%s component=%s target=%s' 
+    printf 'timestamp=%s component=%s target=%s ' 
 }
 
 main() {
