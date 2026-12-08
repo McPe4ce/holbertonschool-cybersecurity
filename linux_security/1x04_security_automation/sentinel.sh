@@ -31,8 +31,33 @@ check_services() {
     done
 }
 
+check_integrity() {
+    
+    for file in "${FILES_TO_WATCH[@]}"; do
+        local name="${file##*/}"
+        local backup="/var/backups/sentinel/${name}.gold"
+
+        if [[ ! -f "$backup" ]]; then
+            echo "File doesnt exist" >&2
+            continue
+        fi
+        
+        local hash=$(md5sum "$file" | awk '{print $1}')
+        local gold_hash=$(md5sum "$backup" | awk '{print $1}')
+
+        if [[ "$hash" == "$gold_hash" ]]; then
+            echo "OK: $file integrity verified"
+        else
+            cp "$backup" "$file"
+
+            echo "FIXED: Restored $file"
+        fi
+    done
+}
+
 main() {
     check_services
+    check_integrity
 }
 
 main "$@"
