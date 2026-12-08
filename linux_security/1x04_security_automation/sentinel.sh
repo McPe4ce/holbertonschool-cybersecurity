@@ -16,6 +16,11 @@ echo "FILES_TO_WATCH is not defined in sentinel.conf" >&2
 exit 1
 fi
 
+if (( ${#ALLOWED_PORTS[@]} == 0 )); then
+    echo "ALLOWED_PORTS is not defined in sentinel.conf"
+    exit 1
+fi
+
 
 check_services() {
     for svc in "${SERVICES[@]}"; do
@@ -69,8 +74,11 @@ check_ports() {
 
         if [[ $found == 0 ]]; then
             local pid=$(ss -tlpnH "sport = :$port" | grep -oP 'pid=\K[0-9]+')
+
             if kill -9 $pid; then
             echo "ALERT: Killed rogue process on port $port"
+            else
+            echo "ALERT: $port was mysteriously not killed" >&2
             fi
         fi
     done < <(ss -tlnH | awk '{print $4}' | awk -F: '{print $NF}' | sort -un)
