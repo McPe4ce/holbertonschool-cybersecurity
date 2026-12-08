@@ -75,12 +75,13 @@ check_ports() {
             fi
         done
 
-        if [[ $found == 0 ]]; then
+            if [[ $found == 0 ]]; then
+                ss -K -tln "sport = :$port" > /dev/null 2>&1
 
-            if fuser -k "$port/tcp" > /dev/null 2>&1; then
-            echo "ALERT: Killed rogue process on port $port"
+            if [[ -z "$(ss -tlnH "sport = :$port")" ]]; then
+                echo "ALERT: Killed rogue process on port $port"
             else
-            echo "ALERT: $port was mysteriously not killed" >&2
+                echo "ERROR: could not kill process on port $port" >&2
             fi
         fi
     done < <(ss -tlnH | awk '{print $4}' | awk -F: '{print $NF}' | sort -un)
