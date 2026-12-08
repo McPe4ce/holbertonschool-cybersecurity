@@ -1,11 +1,14 @@
 #!/bin/bash
 
-if [[ ! -f "sentinel.conf" ]]; then
+CONFIG="$(dirname "$(readlink -f "$0")")/sentinel.conf"
+
+if [[ ! -f "$CONFIG" ]]; then
 echo "config file not found" >&2
 exit 1
 fi
 
-source sentinel.conf
+source "$CONFIG"
+
 if (( ${#SERVICES[@]} == 0 )); then
 echo "SERVICES is not defined in sentinel.conf" >&2
 exit 1
@@ -73,7 +76,7 @@ check_ports() {
         done
 
         if [[ $found == 0 ]]; then
-            local pid=$(ss -tlpnH "sport = :$port" | grep -oP 'pid=\K[0-9]+')
+            local pid=$(ss -tlnp -H "sport = :$port" | grep -oP 'pid=\K[0-9]+')
 
             if kill -9 $pid; then
             echo "ALERT: Killed rogue process on port $port"
