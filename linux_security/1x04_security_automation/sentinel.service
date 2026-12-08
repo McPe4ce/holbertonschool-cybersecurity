@@ -1,0 +1,10 @@
+[Unit]
+Description=Sentinel Security Agent
+
+[Service]
+Type=oneshot
+ExecStart=/home/mcpeace/Holberton/holbertonschool-cybersecurity/linux_security/1x04_security_automation/sentinel.sh
+User=root
+
+[Install]
+WantedBy=multi-user.target
