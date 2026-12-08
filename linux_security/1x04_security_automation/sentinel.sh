@@ -20,20 +20,26 @@ exit 1
 fi
 
 if (( ${#ALLOWED_PORTS[@]} == 0 )); then
-    echo "ALLOWED_PORTS is not defined in sentinel.conf"
+    echo "ALLOWED_PORTS is not defined in sentinel.conf" >&2
     exit 1
 fi
+
+
+log() {
+    printf '{"timestamp":"%s", "component":"%s", "target":"%s", "status":"%s", "details":"%s"}\n' \
+    "$(date -u +%FT%TZ)" "$1" "$2" "$3" "$4" >> /var/log/sentinel.log
+}
 
 
 check_services() {
     for svc in "${SERVICES[@]}"; do
         if pgrep -f "$svc" > /dev/null; then
-            echo "OK: $svc is running" 
+            log "SERVICE" "$svc" "OK" "Service is running" 
         else
             if eval "$svc"; then
-                echo "FIXED: Restarted $svc"
+                log "SERVICE" "$svc" "FIXED" "Service restarted"
             else
-                echo "Failed to restart $svc" >&2
+                log "SERVICE" "$svc" "ALERT" "Failed to restart"
             fi
         fi
     done
@@ -46,7 +52,7 @@ check_integrity() {
         local backup="/var/backups/sentinel/${name}.gold"
 
         if [[ ! -f "$backup" ]]; then
-            echo "File doesnt exist" >&2
+            log "INTEGRITY" "$file" "ALERT" "$file doesnt exist"
             continue
         fi
         
@@ -54,11 +60,10 @@ check_integrity() {
         local gold_hash=$(md5sum "$backup" | awk '{print $1}')
 
         if [[ "$hash" == "$gold_hash" ]]; then
-            echo "OK: $file integrity verified"
+            log "INTEGRITY" "$file" "OK" "File integrity verified"
         else
             cp "$backup" "$file"
-
-            echo "FIXED: Restored $file"
+            log "INTEGRITY" "$file" "FIXED" "Restored file"
         fi
     done
 }
@@ -79,16 +84,12 @@ check_ports() {
                 ss -K -tln "sport = :$port" > /dev/null 2>&1
 
             if [[ -z "$(ss -tlnH "sport = :$port")" ]]; then
-                echo "ALERT: Killed rogue process on port $port"
+                log "PORT" "$port" "ALERT" "Killed rogue process on port $port"
             else
-                echo "ERROR: could not kill process on port $port" >&2
+                log "PORT" "$port" "ALERT" "Could not kill process on port $port"
             fi
         fi
     done < <(ss -tlnH | awk '{print $4}' | awk -F: '{print $NF}' | sort -un)
-}
-
-log() {
-    printf 'timestamp=%s component=%s target=%s ' 
 }
 
 main() {
