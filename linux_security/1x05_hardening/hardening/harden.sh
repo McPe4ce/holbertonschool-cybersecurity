@@ -33,4 +33,7 @@ main() {
     system_update
     system_remove_bloat
     system_install
+    network_firewall
 }
+
+main "$@"
