@@ -40,7 +40,7 @@ ssh_harden() {
             log "SSH" "ERROR" "File modifications were rolled back to original config"
             return 1
         else 
-            log "SSH" "INFO" "File modifications were applied"
+            log "SSH" "ERROR" "Config invalid AND restore failed, manual fix needed"
         fi
     else
         if systemctl reload ssh; then
