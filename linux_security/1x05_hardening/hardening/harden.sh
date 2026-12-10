@@ -23,6 +23,26 @@ log() {
 
 log "SYS" "INFO" "Hardening framework initialized"
 
+#Helper to append or replace a line
+set_config () {
+    local key="$1"; local value="$2"; local file="$3"; local separator="${4:-=}"; local pattern="^[#[:space:]]*${key}[[:space:]=]"
+
+    if grep -Eq "$pattern" "$file" 2>/dev/null; then
+        if sed -Ei "s|$pattern.*|${key}${separator}${value}|" "$file"; then
+            return 0
+        else
+            return 1
+
+        fi
+    else
+        if echo "${key}${separator}${value}" >> "$file"; then
+            return 0
+        else
+            return 1
+        fi
+    fi
+}
+
 
 source "$BASE_DIR/lib/identity.sh"
 source "$BASE_DIR/lib/network.sh"
@@ -34,6 +54,8 @@ main() {
     system_remove_bloat
     system_install
     network_firewall
+    network_kernel
+    ssh_harden
 }
 
 main "$@"
