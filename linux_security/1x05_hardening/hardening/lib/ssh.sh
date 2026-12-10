@@ -18,7 +18,7 @@ ssh_harden() {
     if set_config "PubkeyAuthentication" "yes" "$SSHD_CONFIG" " "; then
         log "SSH" "INFO" "PubkeyAuthentication allowed"
     else
-        log "SSH" "ERROR" "PubkeyAuthentication denied"
+        log "SSH" "ERROR" "PubkeyAuthentication failed to set"
     fi
 
     if set_config "PermitRootLogin" "no" "$SSHD_CONFIG" " "; then
