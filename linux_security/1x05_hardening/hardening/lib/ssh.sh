@@ -43,10 +43,10 @@ ssh_harden() {
             log "SSH" "ERROR" "Config invalid AND restore failed, manual fix needed"
         fi
     else
-        if systemctl reload ssh; then
+        if systemctl reload ssh >/dev/null 2>&1 || service ssh reload >/dev/null 2>&1; then
             log "SSH" "INFO" "SSH has been reloaded"
         else
-            log "SSH" "ERROR" "SSH failed to reload"
+            log "SSH" "WARN" "SSH failed to reload, config is valid and applies at next sshd start"
         fi
     fi
 }

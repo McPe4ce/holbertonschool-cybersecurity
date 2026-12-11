@@ -14,14 +14,14 @@ system_update() {
     if apt-get update >/dev/null 2>&1; then
         log "SYS" "INFO" "Repositories updated"
     else
-        log "SYS" "ERROR" "Repositories update failed"
+        log "SYS" "WARN" "Repositories update failed, skipping upgrade"
         return
     fi
 
     if apt-get -y upgrade -o Dpkg::Options::="--force-confold" >/dev/null 2>&1; then
         log "SYS" "INFO" "Packages upgraded"
     else
-        log "SYS" "ERROR" "Packages upgrade failed"
+        log "SYS" "WARN" "Packages upgrade failed"
     fi
 }
 

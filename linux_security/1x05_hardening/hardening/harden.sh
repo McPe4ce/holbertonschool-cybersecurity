@@ -1,6 +1,6 @@
 #!/bin/bash
 if [[ $EUID != 0 ]]; then
-    echo "Error: harden.sh must be run as root (use sudo)." >&2
+    echo "Error: harden.sh must be run as root." >&2
     exit 1
 fi
 
@@ -97,7 +97,6 @@ main() {
     identity_passwd_policy
     identity_delusers
     identity_root_lock
-    identity_pamwquality
     identity_pamwquality
     report_generate
 }
