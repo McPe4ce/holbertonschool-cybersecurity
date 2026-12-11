@@ -56,6 +56,12 @@ main() {
     network_firewall
     network_kernel
     ssh_harden
+    identity_faillock
+    identity_passwd_policy
+    identity_delusers
+    identity_root_lock
+    identity_pamwquality
+    identity_pamwquality
 }
 
 main "$@"
