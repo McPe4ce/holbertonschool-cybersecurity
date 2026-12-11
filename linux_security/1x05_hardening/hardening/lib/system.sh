@@ -3,11 +3,12 @@
 REPORT_REMOVED=()
 REPORT_INSTALLED=()
 
-
+#checks if a package is installed
 system_is_installed() {
     [[ "$(dpkg-query -W -f='${Status}' "$1" 2>/dev/null)" == *" ok installed" ]]
 }
 
+#Updates the system
 system_update() {
     export DEBIAN_FRONTEND=noninteractive
 
@@ -25,6 +26,7 @@ system_update() {
     fi
 }
 
+#Removes the unecessary packages
 system_remove_bloat() {
     local pkg
 
@@ -43,6 +45,7 @@ system_remove_bloat() {
     log "SYS" "INFO" "${#REPORT_REMOVED[@]} packages removed: ${REPORT_REMOVED[*]}"
 }
 
+#Installs the needed packages
 system_install() {
     local pkg
 

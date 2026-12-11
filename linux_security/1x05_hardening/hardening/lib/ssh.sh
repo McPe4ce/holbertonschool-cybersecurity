@@ -1,5 +1,6 @@
 #!/bin/bash
 
+#checks the SSH config lines from /ssh/sshd_config
 ssh_harden() {
     [[ -f "$SSHD_CONFIG.bak" ]] || cp "$SSHD_CONFIG" "$SSHD_CONFIG.bak"
 

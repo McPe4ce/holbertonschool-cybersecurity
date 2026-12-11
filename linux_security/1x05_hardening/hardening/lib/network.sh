@@ -1,6 +1,6 @@
 #!/bin/bash
 
-
+#Checks the firewall rules
 network_firewall() {
     REPORT_FW_PORTS=()
     
@@ -25,7 +25,7 @@ network_firewall() {
 }
 
 
-
+#Checks the kernel rules
 network_kernel() {
     if set_config "net.ipv4.ip_forward" "0" "$SYSCTL_CONFIG" "="; then
         log "NET" "INFO" "net.ipv4.ip_forward was set in $SYSCTL_CONFIG"

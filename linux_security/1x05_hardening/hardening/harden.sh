@@ -4,6 +4,7 @@ if [[ $EUID != 0 ]]; then
     exit 1
 fi
 
+#Find the config file
 BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG="$BASE_DIR/config/harden.cfg"
 
@@ -14,10 +15,10 @@ fi
 
 source "$CONFIG"
 
-# Filled by log() during this run, read by report_generate
 REPORT_LINES=()
 ERROR_COUNT=0
 
+#Prints the logs for each functions
 log() {
 
     printf "{\"timestamp\": \"%s\", \"target\": \"%s\", \"status\": \"[%s]\", \"message\": \"%s\"}\n" \
@@ -57,6 +58,7 @@ source "$BASE_DIR/lib/network.sh"
 source "$BASE_DIR/lib/ssh.sh"
 source "$BASE_DIR/lib/system.sh"
 
+#Creates the report summary
 report_generate() {
     if {
         echo "===================================="

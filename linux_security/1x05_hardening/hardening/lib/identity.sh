@@ -2,6 +2,7 @@
 
 REPORT_USER=()
 
+#Checks the password policy for users
 identity_passwd_policy() {
     if set_config "PASS_MAX_DAYS" "$PASS_MAX_DAYS" "$LOGIN_DEFS" " "; then
         log "ID" "INFO" "Max days set"
@@ -16,7 +17,7 @@ identity_passwd_policy() {
     fi
 }
 
-
+#Checks the attempts before fail lock
 identity_faillock() {
     if set_config "deny" "$FAIL_LOCK_ATTEMPTS" "$FAILLOCK_CONF" " = "; then
         log "ID" "INFO" "Faillock denial set"
@@ -25,7 +26,7 @@ identity_faillock() {
     fi
 }
 
-
+#Deletes the specified users 
 identity_delusers() {
     local allowed_users=("nobody" "$SUDO_USER" $ALLOWED_SSH_USERS)
     local skip
@@ -55,7 +56,7 @@ identity_delusers() {
     log "ID" "INFO" "${#REPORT_USER[@]} users removed: ${REPORT_USER[*]}"
 }
 
-
+#locks the root password 
 identity_root_lock() {
     if passwd -l root >/dev/null 2>&1; then
         if [[ $(passwd -S root | awk '{print $2}') == "L" ]]; then
@@ -68,7 +69,7 @@ identity_root_lock() {
     fi
 }
 
-
+#Checks the pamwquality config in "/etc/pam.d/common-password"
 identity_pamwquality() {
     local line="password requisite pam_pwquality.so retry=3 minlen=$PASS_MIN_LEN ucredit=-1 lcredit=-1 dcredit=-1 ocredit=-1"
 
