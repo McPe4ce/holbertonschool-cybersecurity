@@ -6,6 +6,9 @@ cdr2mask() {
     local mask=()
     local count=0
 
+    # Adds 1 until the given number is reached
+    # Then fills to 32 with 0
+
     while (( count < 32 )); do
         if (( count < $1 )); then
             ipbin+="1"
@@ -15,14 +18,17 @@ cdr2mask() {
         (( count++ ))
     done
 
+    # Cuts the string each 8 character
     for (( i = 0; i < ${#ipbin}; i += 8 )); do
         parts+=("${ipbin:i:8}")
     done
-
+    
+    #Transforms each Binary parts into Decimal
     for oct in "${parts[@]}"; do
         mask+=("$(echo "ibase=2; $oct" | bc)")
     done
-
+    
+    # "${mask[*]}" joins the elements with the first character of IFS
     echo "${mask[*]}"
 }
 
