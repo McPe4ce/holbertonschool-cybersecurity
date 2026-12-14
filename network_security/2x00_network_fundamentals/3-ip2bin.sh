@@ -1,4 +1,2 @@
 #!/bin/bash
-ip2bin() {
-    printf "%08d.%08d.%08d.%08d\n" $(echo "obase=2; ${1//./;}" | bc)
-}
+printf "%08d.%08d.%08d.%08d\n" $(echo "obase=2; ${1//./;}" | bc)
