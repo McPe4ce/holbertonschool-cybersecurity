@@ -1,2 +1,2 @@
 #!/bin/bash
-IFS=. read -r ip1 ip2 ip3 ip4 <<< "$1"; IFS=. read -r mask1 mask2 mask3 mask4 <<< "$2"; broadcast1=$(( ip1 | (255 - mask1) )) broadcast2=$(( ip2 | (255 - mask2) )) broadcast3=$(( ip3 | (255 - mask3) )) broadcast4=$(( ip4 | (255 - mask4) )); echo "$broadcast1.$broadcast2.$broadcast3.$broadcast4"
+IFS=. read -r ip1 ip2 ip3 ip4 <<< "$1"; IFS=. read -r mask1 mask2 mask3 mask4 <<< "$2"; broadcast1=$(( ip1 | (255 - mask1) )) broadcast2=$(( ip2 | (255 - mask2) )) broadcast3=$(( ip3 | (255 - mask3) )) broadcast4=$(( ip4 | (255 - mask4) )); echo -n "$broadcast1.$broadcast2.$broadcast3.$broadcast4"
