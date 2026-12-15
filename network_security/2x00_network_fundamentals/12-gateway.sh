@@ -1,2 +1,2 @@
 #!/bin/bash
-ip route show default "$1" | grep -qo 'src [0-9.]*' | grep -qo '[0-9.]*'
+ip route show default | grep -qo 'via [0-9.]*' | grep -qo '[0-9.]*'
