@@ -1,2 +1,2 @@
 #!/bin/bash
-awk '$1 ~ /^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ {print $1}' /etc/hosts
+awk '$2 == "localhost" && $1 !~ /:/ {print $1}' /etc/hosts
